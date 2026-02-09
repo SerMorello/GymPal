@@ -1,0 +1,54 @@
+﻿# .NET
+**/[Bb]in/
+**/[Oo]bj/
+**/[Ll]og/
+**/[Ll]ogs/
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+
+# VS Code
+.vscode/
+.history/
+
+# Rider
+.idea/
+*.sln.iml
+
+# Локальные настройки
+appsettings.Development.json
+appsettings.Local.json
+
+# Бинарные файлы
+*.db
+*.db-shm
+*.db-wal
+
+# Секреты
+secrets.json
+*.pfx
+*.p12
+
+# Пакеты NuGet
+packages/
+
+# Тестовые результаты
+TestResults/
+
+# Временные файлы
+tmp/
+temp/
+
+# User-specific
+*.userprefs
+
+# Coverage
+coverage.*
+*.coverage
+*.coveragexml
+
+# Performance logs
+*.diagsession
