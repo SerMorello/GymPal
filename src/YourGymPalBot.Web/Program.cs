@@ -5,6 +5,7 @@ using YourGymPalBot.Infrastructure.Data;
 using YourGymPalBot.Infrastructure.Data.Repositories;
 using YourGymPalBot.Infrastructure.Persistence;
 using YourGymPalBot.Infrastructure.Services;
+using YourGymPalBot.Telegram; // 👈 ВАЖНО: добавляем этот using!
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +23,12 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 // 1. Регистрируем MemoryCache для DialogManager
-builder.Services.AddMemoryCache();
+builder.Services.AddMemoryCache(options =>
+{
+    options.SizeLimit = null;  // Без ограничений
+    options.CompactionPercentage = 0.1;
+    options.ExpirationScanFrequency = TimeSpan.FromMinutes(1);
+});
 
 // 2. Регистрируем DbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -38,6 +44,9 @@ builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(YourGymPalBot.Application.Features.Users.Commands.CreateUserCommand).Assembly);
 });
+
+// 5. 👇👆👌 РЕГИСТРИРУЕМ TELEGRAM СЕРВИСЫ (ЭТО САМОЕ ВАЖНОЕ!)
+builder.Services.AddTelegramServices(builder.Configuration);
 
 var app = builder.Build();
 
